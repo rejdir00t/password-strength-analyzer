@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">Local Cybersecurity Project</p>
+      <h1>Password Strength Analyzer</h1>
+      <p class="subtitle">Analyze password structure, risky patterns, breached-password indicators, and receive clear security recommendations.</p>
+      <div class="notice">Privacy note: analysis is local to this Flask development app. Do not test real production passwords in public demos or shared screenshots.</div>
+    </section>
+
+    <section class="card">
+      <form method="post" autocomplete="off">
+        <label for="password">Password or passphrase to analyze</label>
+        <input id="password" name="password" type="password" placeholder="Example only — do not enter a real password" required>
+
+        <div class="grid">
+          <div>
+            <label for="username">Username / handle <span>optional</span></label>
+            <input id="username" name="username" type="text" placeholder="e.g. username">
+          </div>
+          <div>
+            <label for="email">Email <span>optional</span></label>
+            <input id="email" name="email" type="email" placeholder="e.g. name@example.com">
+          </div>
+          <div>
+            <label for="name">Name / company / school <span>optional</span></label>
+            <input id="name" name="name" type="text" placeholder="e.g. personal term">
+          </div>
+        </div>
+
+        <button type="submit">Analyze password</button>
+      </form>
+    </section>
+
+    {% if analysis %}
+    <section class="results card">
+      <div class="score-row">
+        <div>
+          <p class="eyebrow">Result for {{ password_preview }}</p>
+          <h2>{{ analysis.rating }}</h2>
+          <p>{{ analysis.score }}/100 score · {{ analysis.entropy_bits }} estimated entropy bits</p>
+        </div>
+        <div class="score-circle">{{ analysis.score }}</div>
+      </div>
+
+      <div class="meter"><span style="width: {{ analysis.score }}%"></span></div>
+
+      <div class="stats">
+        <div><strong>Length</strong><span>{{ analysis.length }}</span></div>
+        <div><strong>Character sets</strong><span>{{ analysis.character_sets|join(', ') if analysis.character_sets else 'none' }}</span></div>
+        <div><strong>Offline crack estimate</strong><span>{{ analysis.estimated_offline_crack_time }}</span></div>
+      </div>
+
+      <div class="breach-box">
+        <strong>1M breached-password hash check</strong>
+        <span>{{ analysis.breach_check.message }}</span>
+        {% if analysis.breach_check.hash_prefix %}
+          <small>SHA-1 prefix checked: {{ analysis.breach_check.hash_prefix }}...</small>
+        {% endif %}
+      </div>
+
+      <h3>Findings</h3>
+      <ul class="list">
+        {% for finding in analysis.findings %}
+          <li><span class="badge {{ finding.severity }}">{{ finding.severity }}</span><strong>{{ finding.title }}</strong><br>{{ finding.detail }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Suggestions</h3>
+      <ul class="list">
+        {% for suggestion in analysis.suggestions %}
+          <li>{{ suggestion }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>

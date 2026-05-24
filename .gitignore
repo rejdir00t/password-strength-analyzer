@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.env
+.DS_Store
+
+# Do not commit raw plaintext wordlists
+data/rockyou.txt
+data/*.lst
+data/*_plaintext.txt

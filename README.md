@@ -85,20 +85,3 @@ Open:
 http://127.0.0.1:5000
 ```
 
-## GitHub Upload
-
-Upload the project files and the generated hash files.
-
-Do not upload:
-
-```text
-.venv/
-__pycache__/
-.pytest_cache/
-data/rockyou.txt
-```
-
-## CV Bullet
-
-**Password Strength Analyzer with 1M Breached-Password Hash Check**  
-Developed a local Python/Flask password security tool that evaluates password strength, detects weak patterns and personal-information reuse, and checks user input against a 1M-entry SHA-1 breached-password-derived blocklist. The tool provides clear security recommendations while avoiding password storage, logging, or transmission.
